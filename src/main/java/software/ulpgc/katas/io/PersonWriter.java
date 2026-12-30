@@ -13,4 +13,47 @@ public class PersonWriter {
         outputStream.flush();
     }
 
+    private void writeName(Person person, OutputStream outputStream) throws IOException {
+        try {
+            write(person.name(), outputStream);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    private void writeAge(Person person, OutputStream outputStream) throws IOException {
+        try {
+            write(Integer.toString(person.age()), outputStream);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    private void writeGender(Person person, OutputStream outputStream) throws IOException{
+        try {
+            write(person.gender().toString(), outputStream);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+    private void writeDepartment(Person person, OutputStream outputStream) throws IOException{
+        try {
+            write(person.department(), outputStream);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+    private void writeEducation(Person person, OutputStream outputStream) throws IOException{
+        try {
+            write(person.education(), outputStream);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+    private void writeIncome(Person person, OutputStream outputStream) throws IOException{
+        try {
+            write(String.valueOf(person.income()), outputStream);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }
